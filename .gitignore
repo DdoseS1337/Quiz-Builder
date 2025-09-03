@@ -1,58 +1,60 @@
-# compiled output
-/dist
-/node_modules
-/build
+# --- OS / Editors ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
 
-# Logs
-logs
+# --- Logs ---
+logs/
 *.log
 npm-debug.log*
-pnpm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-lerna-debug.log*
+pnpm-debug.log*
 
-# OS
-.DS_Store
+# --- Node ---
+node_modules/
+.pnpm-store/
+.yarn/cache/
+.yarn/unplugged/
+.yarn/build-state.yml
+.yarn/install-state.gz
 
-# Tests
-/coverage
-/.nyc_output
-
-# IDEs and editors
-/.idea
-.project
-.classpath
-.c9/
-*.launch
-.settings/
-*.sublime-workspace
-
-# IDE - VSCode
-.vscode/*
-!.vscode/settings.json
-!.vscode/tasks.json
-!.vscode/launch.json
-!.vscode/extensions.json
-
-# dotenv environment variable files
+# --- Env / Secrets ---
 .env
-.env.development.local
-.env.test.local
-.env.production.local
-.env.local
+.env.*
+!.env.example
 
-# temp directory
-.temp
-.tmp
+# --- Coverage / Caches ---
+coverage/
+.nyc_output/
+.eslintcache
+.parcel-cache/
+.cache/
 
-# Runtime data
-pids
+# --- Backend (NestJS) ---
+/backend/dist/
+/backend/tmp/
+/backend/build/
+
+# Prisma (Postgres)
+# УВАГА: міграції ТРЕКАТИ! (НЕ ігноруємо /prisma/migrations)
+backend/prisma/*.db
+backend/prisma/*.db-journal
+
+# --- Frontend (Next.js) ---
+/frontend/.next/
+/frontend/out/
+/frontend/.turbo/
+.turbo/          # якщо працюєш з turbo в корені
+.vercel/
+
+# --- Misc ---
+*.tgz
 *.pid
-*.seed
 *.pid.lock
 
-# Diagnostic reports (https://nodejs.org/api/report.html)
-report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
-
-/generated/prisma
+# Docker (локальні артефакти)
+docker-data/
