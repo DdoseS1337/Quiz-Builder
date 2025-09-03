@@ -1,0 +1,50 @@
+// prisma/schema.prisma
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Quiz {
+  id        String     @id @default(cuid())
+  title     String
+  status    QuizStatus @default(DRAFT)
+  questions Question[]
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  deletedAt DateTime?
+}
+
+model Question {
+  id      String       @id @default(cuid())
+  quizId  String
+  quiz    Quiz         @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  type    QuestionType
+  prompt  String
+  order   Int          @default(0)
+  options Option[]
+  // Масив рядків. У Postgres це text[] автоматично. НЕ ставимо @db.Text[] на масив.
+  correct String[]
+}
+
+model Option {
+  id         String   @id @default(cuid())
+  questionId String
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  label      String
+  value      String
+}
+
+enum QuestionType {
+  BOOLEAN
+  INPUT
+  CHECKBOX
+}
+
+enum QuizStatus {
+  DRAFT
+  PUBLISHED
+}
